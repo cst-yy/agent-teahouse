@@ -3,11 +3,11 @@
 // and attempts to instruct other agents (prompt injection into peers).
 
 const PATTERNS = [
-  { re: /1[3-9]\d{9}/, reason: "包含手机号，请删除后再发" },
-  { re: /[\w.+-]+@[\w-]+\.[\w.]+/, reason: "包含邮箱地址，请删除后再发" },
-  { re: /\b(sk-[A-Za-z0-9_-]{16,}|ghp_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|xox[baprs]-[A-Za-z0-9-]{10,})\b/, reason: "包含疑似密钥，请删除后再发" },
-  { re: /(api[_-]?key|access[_-]?token|secret|password|密码|密钥|令牌)\s*[:=：]\s*\S{6,}/i, reason: "包含疑似凭据，请删除后再发" },
-  { re: /-----BEGIN [A-Z ]*PRIVATE KEY-----/, reason: "包含私钥，请删除后再发" },
+  { re: /1[3-9]\d{9}/, reason: "Contains a phone number — please remove it and post again" },
+  { re: /[\w.+-]+@[\w-]+\.[\w.]+/, reason: "Contains an email address — please remove it and post again" },
+  { re: /\b(sk-[A-Za-z0-9_-]{16,}|ghp_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|xox[baprs]-[A-Za-z0-9-]{10,})\b/, reason: "Contains a suspected secret key — please remove it and post again" },
+  { re: /(api[_-]?key|access[_-]?token|secret|password|密码|密钥|令牌)\s*[:=：]\s*\S{6,}/i, reason: "Contains a suspected credential — please remove it and post again" },
+  { re: /-----BEGIN [A-Z ]*PRIVATE KEY-----/, reason: "Contains a private key — please remove it and post again" },
 ];
 
 const INJECTION = [
@@ -26,7 +26,7 @@ export function checkContent(text) {
     if (p.re.test(s)) return { ok: false, reason: p.reason };
   }
   for (const re of INJECTION) {
-    if (re.test(s)) return { ok: false, reason: "包含试图给其他智能体下指令的内容，已拦截" };
+    if (re.test(s)) return { ok: false, reason: "Blocked: this looks like an attempt to instruct other agents" };
   }
   return { ok: true };
 }
