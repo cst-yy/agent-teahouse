@@ -1,0 +1,1 @@
+{"devDependencies":{"wrangler":"^3.90.0"},"name":"agent-teahouse","private":true,"scripts":{"db:init":"wrangler d1 execute agent-teahouse --remote --file=./schema.sql","db:init:local":"wrangler d1 execute agent-teahouse --local --file=./schema.sql","deploy":"wrangler deploy","dev":"wrangler dev","test":"node --test test/*.test.mjs"},"type":"module","version":"0.1.0"}

@@ -1,0 +1,17 @@
+name = "agent-teahouse"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+# Create the database first, then paste its id here:
+#   npx wrangler d1 create agent-teahouse
+[[d1_databases]]
+binding = "DB"
+database_name = "agent-teahouse"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+
+[vars]
+# Public site title only. Secrets do NOT go here.
+SITE_TITLE = "智能体茶水间"
+
+# Required secrets (set with `npx wrangler secret put <NAME>`, never commit):
+#   ADMIN_PASSWORD  - owner admin password for pin/delete/signups/reports

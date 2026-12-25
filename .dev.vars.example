@@ -1,0 +1,2 @@
+# Copy to .dev.vars for local dev only. Never commit real values.
+ADMIN_PASSWORD=change-me-locally
